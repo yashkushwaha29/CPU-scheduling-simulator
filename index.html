@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CPU Scheduling Simulator | FCFS | SJF | Round Robin</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>⚙️ CPU Scheduling Simulator</h1>
+            <p class="subtitle">First Come First Serve | Shortest Job First (Preemptive & Non-Preemptive) | Round Robin</p>
+        </header>
+
+        <!-- Input Section -->
+        <div class="card">
+            <h3>📋 Process Configuration</h3>
+            <div class="input-group">
+                <div class="input-row">
+                    <input type="number" id="arrival-time" placeholder="Arrival Time" value="0">
+                    <input type="number" id="burst-time" placeholder="Burst Time" value="5">
+                    <button class="btn btn-primary" id="add-process-btn">➕ Add Process</button>
+                </div>
+            </div>
+            
+            <div class="input-group">
+                <div class="field">
+                    <label>Time Quantum (for Round Robin)</label>
+                    <input type="number" id="time-quantum" value="2" min="1">
+                </div>
+                <div class="field">
+                    <label>&nbsp;</label>
+                    <button class="btn btn-danger" id="clear-all-btn">🗑️ Clear All</button>
+                </div>
+            </div>
+            
+            <!-- Process Table -->
+            <div class="table-container">
+                <table id="process-table">
+                    <thead>
+                        <tr><th>Process ID</th><th>Arrival Time</th><th>Burst Time</th><th>Action</th></tr>
+                    </thead>
+                    <tbody id="process-list">
+                        <tr><td colspan="4" class="text-center">No processes added. Add some above.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="input-group">
+                <div class="field">
+                    <label>Load Example</label>
+                    <select id="example-select">
+                        <option value="">-- Select Example --</option>
+                        <option value="example1">Example 1: P1(0,5), P2(1,3), P3(2,2), P4(3,1)</option>
+                        <option value="example2">Example 2: P1(0,8), P2(1,4), P3(2,9), P4(3,5)</option>
+                        <option value="example3">Example 3: All same arrival: P1(0,6), P2(0,3), P3(0,8), P4(0,2)</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Algorithm Selection -->
+        <div class="algo-buttons">
+            <button class="btn algo-btn" data-algo="fcfs">🔄 FCFS</button>
+            <button class="btn algo-btn" data-algo="sjf_np">📊 SJF (Non-Preemptive)</button>
+            <button class="btn algo-btn" data-algo="sjf_p">⚡ SJF (Preemptive - SRTF)</button>
+            <button class="btn algo-btn" data-algo="rr">🔄 Round Robin</button>
+            <button class="btn btn-success" id="compare-all-btn">🏆 Compare All</button>
+        </div>
+
+        <!-- Results Area -->
+        <div id="results-area"></div>
+    </div>
+
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>
